@@ -1,5 +1,5 @@
 /* 变速播放器 Service Worker —— 应用外壳离线缓存 */
-var CACHE = 'video-speed-pwa-v1';
+var CACHE = 'video-speed-pwa-v2';
 var ASSETS = [
   './index.html',
   './styles.css',
@@ -37,6 +37,18 @@ self.addEventListener('fetch', function (e) {
 
   if (e.request.mode === 'navigate') {
     e.respondWith(caches.match('./index.html'));
+    return;
+  }
+
+  // manifest 走网络优先，确保 iOS 读到最新的 start_url
+  if (url.pathname.endsWith('/manifest.webmanifest')) {
+    e.respondWith(
+      fetch(e.request).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+        return res;
+      }).catch(function () { return caches.match(e.request); })
+    );
     return;
   }
 

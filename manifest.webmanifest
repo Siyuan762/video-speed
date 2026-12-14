@@ -2,16 +2,16 @@
   "name": "变速播放器",
   "short_name": "变速播放",
   "description": "在 iPad 上以任意速度播放相册中的视频，变速不变调，不改动原始文件。",
-  "id": "./",
-  "start_url": "./index.html",
-  "scope": "./",
+  "id": "/video-speed/",
+  "start_url": "/video-speed/index.html",
+  "scope": "/video-speed/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0b0d12",
   "theme_color": "#0b0d12",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/video-speed/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/video-speed/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/video-speed/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
